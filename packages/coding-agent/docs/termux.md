@@ -2,125 +2,67 @@
 
 Prime Agent runs on Android via [Termux](https://termux.dev/), a terminal emulator and Linux environment for Android.
 
-## Prerequisites
+## Quick Start
 
-1. Install [Termux](https://github.com/termux/termux-app#installation) from GitHub or F-Droid (not Google Play, that version is deprecated)
-2. Install [Termux:API](https://github.com/termux/termux-api#installation) from GitHub or F-Droid for clipboard and other device integrations
+### 1. Install Apps
+Install from **GitHub** or **F-Droid** (not Google Play):
+- [Termux](https://github.com/termux/termux-app)
+- [Termux:API](https://github.com/termux/termux-api)
 
-## Installation
+### 2. Automatic Setup (Copy & Paste)
 
 ```bash
-# Update packages
-pkg update && pkg upgrade
-
-# Install dependencies
-pkg install nodejs termux-api git ripgrep
-
-# Clone and install Prime Agent from source
-git clone https://github.com/PrimeIntellect-ai/prime-agent.git
-cd prime-agent
-npm ci
-
-# Run Prime Agent
-./prime-agent.sh
+pkg update && pkg upgrade && pkg install -y nodejs termux-api git && git clone https://github.com/PrimeIntellect-ai/prime-agent.git && cd prime-agent && npm ci && ./prime-agent.sh
 ```
 
-## Clipboard Support
+That's it. Everything else runs automatically.
 
-Clipboard operations use `termux-clipboard-set` and `termux-clipboard-get` when running in Termux. The Termux:API app must be installed for these to work.
+## First Time Only
 
-Image clipboard is not supported on Termux (the `ctrl+v` image paste feature will not work).
+If clipboard or storage doesn't work, run once:
 
-## Example AGENTS.md for Termux
-
-Create `~/.prime/agent/AGENTS.md` to help the agent understand the Termux environment:
-
-```markdown
-# Agent Environment: Termux on Android
-
-## Location
-- **OS**: Android (Termux terminal emulator)
-- **Home**: `/data/data/com.termux/files/home`
-- **Prefix**: `/data/data/com.termux/files/usr`
-- **Shared storage**: `/storage/emulated/0` (Downloads, Documents, etc.)
-
-## Opening URLs
-```bash
-termux-open-url "https://example.com"
-```
-
-## Opening Files
-```bash
-termux-open file.pdf          # Opens with default app
-termux-open -c image.jpg      # Choose app
-```
-
-## Clipboard
-```bash
-termux-clipboard-set "text"   # Copy
-termux-clipboard-get          # Paste
-```
-
-## Notifications
-```bash
-termux-notification -t "Title" -c "Content"
-```
-
-## Device Info
-```bash
-termux-battery-status         # Battery info
-termux-wifi-connectioninfo    # WiFi info
-termux-telephony-deviceinfo   # Device info
-```
-
-## Sharing
-```bash
-termux-share -a send file.txt # Share file
-```
-
-## Other Useful Commands
-```bash
-termux-toast "message"        # Quick toast popup
-termux-vibrate                # Vibrate device
-termux-tts-speak "hello"      # Text to speech
-termux-camera-photo out.jpg   # Take photo
-```
-
-## Notes
-- Termux:API app must be installed for `termux-*` commands
-- Use `pkg install termux-api` for the command-line tools
-- Storage permission needed for `/storage/emulated/0` access
-```
-
-## Limitations
-
-- **No image clipboard**: Termux clipboard API only supports text
-- **No native binaries**: Some optional native dependencies (like the clipboard module) are unavailable on Android ARM64 and are skipped during installation
-- **Storage access**: To access files in `/storage/emulated/0` (Downloads, etc.), run `termux-setup-storage` once to grant permissions
-
-## Troubleshooting
-
-### Clipboard not working
-
-Ensure both apps are installed:
-1. Termux (from GitHub or F-Droid)
-2. Termux:API (from GitHub or F-Droid)
-
-Then install the CLI tools:
-```bash
-pkg install termux-api
-```
-
-### Permission denied for shared storage
-
-Run once to grant storage permissions:
 ```bash
 termux-setup-storage
 ```
 
-### Node.js installation issues
+Then restart Prime Agent.
 
-If npm fails, try clearing the cache:
-```bash
-npm cache clean --force
+## Common Commands
+
+| Feature | Command |
+|---------|---------|
+| **Clipboard (copy)** | `termux-clipboard-set "text"` |
+| **Clipboard (paste)** | `termux-clipboard-get` |
+| **Open URL** | `termux-open-url "https://example.com"` |
+| **Open file** | `termux-open file.pdf` |
+| **Notifications** | `termux-notification -t "Title" -c "Message"` |
+| **Device info** | `termux-battery-status` |
+
+## Limitations
+
+- ❌ Image clipboard (`ctrl+v` paste) — text only
+- ❌ Native binaries — skipped on ARM64 (optional dependencies)
+- ⚠️ Storage access — requires `termux-setup-storage` once
+
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| Clipboard not working | Both Termux + Termux:API must be installed from GitHub/F-Droid |
+| Storage permission denied | Run `termux-setup-storage` |
+| npm fails | Run `npm cache clean --force` |
+| Termux:API commands fail | Install: `pkg install termux-api` |
+
+## Project Instructions (Optional)
+
+Create `~/.prime/agent/AGENTS.md` to customize behavior:
+
+```markdown
+# Agent Environment: Termux on Android
+
+- Home: `/data/data/com.termux/files/home`
+- Shared storage: `/storage/emulated/0`
+- Text clipboard only (no images)
 ```
+
+That's all. Sessions auto-save to `~/.prime/agent/sessions/`.
