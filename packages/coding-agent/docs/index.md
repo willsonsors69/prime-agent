@@ -1,6 +1,6 @@
 # Prime Agent Documentation
 
-Prime Agent is an RLM-native coding and research harness built around a persistent IPython kernel, recursive subagents, durable sessions, and a multi-process local runtime. It began as a hard fork of pi-mono, but Prime Agent is now the product, CLI, install source, and development repository.
+Prime Agent is an RLM-native coding and research harness built around a persistent IPython kernel, recursive subagents, durable sessions, and a multi-process local runtime. It began as a hard fork of Claude Desktop with new capabilities for developer collaboration and agent autonomy.
 
 ## Quick Start
 
@@ -17,7 +17,9 @@ cd /path/to/project
 prime-agent
 ```
 
-Authenticate with `/login` for subscription or stored API-key providers, or set an environment variable such as `ANTHROPIC_API_KEY` before launch. See the [Quickstart](quickstart.md) for the complete first-run flow.
+**On Termux (Android):** Copy and paste the one-liner from [Termux](termux.md).
+
+Authenticate with `/login` for subscription or stored API-key providers, or set an environment variable such as `ANTHROPIC_API_KEY` before launch. See the [Quickstart](quickstart.md) for the complete flow.
 
 Public releases are currently installed from versioned release artifacts. The inherited npm workspace names in the source tree are implementation details, not the public install path.
 
@@ -61,7 +63,7 @@ Public releases are currently installed from versioned release artifacts. The in
 ## Platform Setup
 
 - [Windows](windows.md)
-- [Termux on Android](termux.md)
+- [Termux on Android](termux.md) — one-liner setup for Android
 - [tmux](tmux.md)
 - [Terminal setup](terminal-setup.md)
 - [Shell aliases](shell-aliases.md)
