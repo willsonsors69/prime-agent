@@ -1,5 +1,3 @@
-
-
 # Quickstart
 
 This page gets you from install to a useful first Prime Agent session.
@@ -17,6 +15,8 @@ To try the latest beta built from `main`:
 ```bash
 curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh -s -- beta
 ```
+
+**On Termux (Android):** See [Termux](termux.md) for a one-liner setup.
 
 Both commands fetch versioned Prime Agent release artifacts and install the `prime-agent` command. The inherited npm workspace identifiers in the source tree are not the public install path.
 
