@@ -74,7 +74,8 @@ Prime Agent will analyze your project and provide guidance.
 | Feature | Command |
 |---------|---------|
 | **Start** | `./prime-agent.sh` |
-| **Resume** | `prime-agent -c` |
+| **Resume session** | `prime-agent -c` |
+| **Browse sessions** | `prime-agent -r` |
 | **Authenticate** | `/login` |
 | **Copy to clipboard** | `termux-clipboard-set "text"` |
 | **Paste from clipboard** | `termux-clipboard-get` |
@@ -92,27 +93,32 @@ Prime Agent will analyze your project and provide guidance.
 
 ## Troubleshooting
 
-### Clipboard not working
+### Common Issues
+
+See [**Termux FAQ & Troubleshooting**](termux-faq.md) for:
+- ✅ Installation errors
+- ✅ Clipboard not working
+- ✅ Storage permission issues
+- ✅ npm/Node.js problems
+- ✅ Authentication issues
+- ✅ Performance tips
+- ✅ Quick fixes checklist
+
+### Quick Fixes
+
+**Clipboard not working:**
 ```bash
-# Make sure both apps are installed
-# Then install the CLI tools:
 pkg install termux-api
 ```
 
-### Storage permission denied
+**Storage permission denied:**
 ```bash
 termux-setup-storage
 ```
 
-### npm fails during install
+**npm fails:**
 ```bash
 npm cache clean --force
-```
-
-### Can't find Node.js
-```bash
-pkg install nodejs
-node --version
 ```
 
 ## Advanced: Project Instructions
@@ -149,16 +155,19 @@ Inside Prime Agent:
 - `/new` — start new session
 - `/tree` — view session tree
 - `/fork` — branch current session
+- `/clone` — duplicate session
 
-## Next Steps
+## Getting Help
 
-- [Quickstart](quickstart.md) - full setup guide
-- [Providers](providers.md) - authentication options
-- [Using Prime Agent](usage.md) - commands and features
-- [Sessions](sessions.md) - session management
+- 📖 **[Termux FAQ & Troubleshooting](termux-faq.md)** — detailed problem-solving
+- 📖 [Quickstart](quickstart.md) - full setup guide
+- 📖 [Providers](providers.md) - authentication options
+- 📖 [Using Prime Agent](usage.md) - commands and features
+- 📖 [Sessions](sessions.md) - session management
 
-## Support
+## Links
 
-- 📖 [Full Documentation](index.md)
-- 🐛 [Issues](https://github.com/Willsonsors/prime-agent/issues)
-- 💬 [Discussions](https://github.com/Willsonsors/prime-agent/discussions)
+- 🐛 [GitHub Issues](https://github.com/Willsonsors/prime-agent/issues)
+- 💬 [GitHub Discussions](https://github.com/Willsonsors/prime-agent/discussions)
+- 📱 [Termux GitHub](https://github.com/termux/termux-app)
+- 📱 [Termux:API GitHub](https://github.com/termux/termux-api)
