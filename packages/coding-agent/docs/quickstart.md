@@ -16,9 +16,13 @@ To try the latest beta built from `main`:
 curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh -s -- beta
 ```
 
-**On Termux (Android):** See [Termux](termux.md) for a one-liner setup.
+**On Termux (Android):** Run the automatic installer:
+```bash
+curl -fsSL https://raw.githubusercontent.com/Willsonsors/prime-agent/main/packages/coding-agent/install-termux.sh | bash
+```
+See [Termux Guide](termux.md) and [FAQ](termux-faq.md) for details.
 
-Both commands fetch versioned Prime Agent release artifacts and install the `prime-agent` command. The inherited npm workspace identifiers in the source tree are not the public install path.
+Both commands fetch versioned Prime Agent release artifacts and install the `prime-agent` command. The inherited npm workspace identifiers in the source tree are implementation details, not the public install path.
 
 Then start Prime Agent in the project directory you want it to work on:
 
@@ -166,4 +170,4 @@ Use `--mode json` for JSON event output or `--mode rpc` for process integration.
 - [Keybindings](keybindings.md) - shortcuts and customization.
 - [Prime Agent Packages](packages.md) - install shared extensions, skills, prompts, and themes.
 
-Platform notes: [Windows](windows.md), [Termux](termux.md), [tmux](tmux.md), [Terminal setup](terminal-setup.md), [Shell aliases](shell-aliases.md).
+Platform notes: [Windows](windows.md), [Termux](termux.md) ([FAQ](termux-faq.md)), [tmux](tmux.md), [Terminal setup](terminal-setup.md), [Shell aliases](shell-aliases.md).
